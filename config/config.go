@@ -518,6 +518,8 @@ type Channel struct {
 // Entrance holds the entrance server config.
 type Entrance struct {
 	Enabled bool
+	HostListen    string      // Listened interface for the Entrance, leave blank to listen all
+	HostEndpoint    string    // Endpoint address sent to the launcher (The launcher needs to support it)
 	Port    uint16
 	Entries []EntranceServerInfo
 }
@@ -695,6 +697,8 @@ func defaultConfigJSON() []byte {
 
 		"Entrance": {
 			"Enabled": true,
+			"HostListen": "",
+			"HostEndpoint": "",
 			"Port": 53310,
 			"Entries": [
 				{"Name": "Newbie", "Type": 3, "Recommended": 2, "Channels": [

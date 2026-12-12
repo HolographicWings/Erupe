@@ -170,12 +170,14 @@ var fieldMeta = map[string]meta{
 	"Database.Database": {desc: "PostgreSQL database name.", warning: warnDatabase},
 
 	// Servers
-	"Sign.Enabled":     {desc: "Run the sign server (logins)."},
-	"Sign.Port":        {desc: "Port of the sign server.", warning: warnRestartPorts},
-	"Channel.Enabled":  {desc: "Run the channel servers (gameplay)."},
-	"Entrance.Enabled": {desc: "Run the entrance server (world list)."},
-	"Entrance.Port":    {desc: "Port of the entrance server.", warning: warnRestartPorts},
-	"Entrance.Entries": {desc: "Worlds shown in the world list, each with its type (1 open, 2 cities, 3 newbie, 4 tavern, 5 return, 6 MezFes), name, and channel ports and capacities."},
+	"Sign.Enabled":          {desc: "Run the sign server (logins)."},
+	"Sign.Port":             {desc: "Port of the sign server.", warning: warnRestartPorts},
+	"Channel.Enabled":       {desc: "Run the channel servers (gameplay)."},
+	"Entrance.Enabled":      {desc: "Run the entrance server (world list)."},
+	"Entrance.HostListen":   {desc: "Local address the entrance server listens on. Empty = all interfaces.", warning: warnRestartPorts},
+	"Entrance.HostEndpoint": {desc: "Entrance host advertised to compatible launchers. Empty = launcher authority."},
+	"Entrance.Port":         {desc: "Port of the entrance server.", warning: warnRestartPorts},
+	"Entrance.Entries":      {desc: "Worlds shown in the world list, each with its type (1 open, 2 cities, 3 newbie, 4 tavern, 5 return, 6 MezFes), name, and channel ports and capacities."},
 
 	// API
 	"API.Enabled":             {desc: "Run the web API (launcher, sign-up, dashboard, this editor)."},

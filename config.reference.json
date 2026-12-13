@@ -138,13 +138,14 @@
     "MezFesSoloTickets": 5,
     "MezFesGroupTickets": 1,
     "MezFesDuration": 172800,
+	"MezFesOnlyOnWeekends": false,
     "MezFesSwitchMinigame": false,
     "EnableKaijiEvent": false,
     "EnableHiganjimaEvent": false,
     "EnableNierEvent": false,
     "DisableRoad": false,
     "SeasonOverride": false,
-	"DisableReturningHunters": false
+	"DisableReturningHunters": false,
   },
   "Discord": {
     "Enabled": false,

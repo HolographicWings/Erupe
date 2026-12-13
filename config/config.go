@@ -399,6 +399,7 @@ type GameplayOptions struct {
 	MezFesSoloTickets              uint32  // Number of solo tickets given weekly
 	MezFesGroupTickets             uint32  // Number of group tickets given weekly
 	MezFesDuration                 int     // Seconds that MezFes will last for weekly (from 12AM Mon backwards)
+	MezFesOnlyOnWeekends           bool    // Restrict MezFes worlds to weekends only
 	MezFesSwitchMinigame           bool    // Swaps out Volpakkun Together for Tokotoko Partnya
 	EnableKaijiEvent               bool    // Enables the Kaiji event in the Rasta Bar
 	EnableHiganjimaEvent           bool    // Enables the Higanjima event in the Rasta Bar
@@ -647,6 +648,7 @@ func defaultConfigJSON() []byte {
 			"MezFesSoloTickets": 5,
 			"MezFesGroupTickets": 1,
 			"MezFesDuration": 172800,
+			"MezFesOnlyOnWeekends": false,
 			"DisableReturningHunters": false
 		},
 

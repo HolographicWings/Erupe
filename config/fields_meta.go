@@ -142,6 +142,7 @@ var fieldMeta = map[string]meta{
 	"GameplayOptions.MezFesSoloTickets":              {desc: "MezFes solo tickets given each week."},
 	"GameplayOptions.MezFesGroupTickets":             {desc: "MezFes group tickets given each week."},
 	"GameplayOptions.MezFesDuration":                 {desc: "Seconds MezFes lasts each week, counted back from Monday 00:00.", min: bound(0)},
+	"GameplayOptions.MezFesOnlyOnWeekends":           {desc: "Restrict MezFes worlds to weekends only."},
 	"GameplayOptions.MezFesSwitchMinigame":           {desc: "Replace Volpakkun Together with Tokotoko Partnya as the group minigame."},
 	"GameplayOptions.EnableKaijiEvent":               {desc: "Run the Kaiji event in the Rasta Bar (G10 only)."},
 	"GameplayOptions.EnableHiganjimaEvent":           {desc: "Run the Higanjima event in the Rasta Bar."},

@@ -148,6 +148,7 @@ var fieldMeta = map[string]meta{
 	"GameplayOptions.EnableNierEvent":                {desc: "Run the NieR event in the Rasta Bar."},
 	"GameplayOptions.DisableRoad":                    {desc: "Close the Hunting Road."},
 	"GameplayOptions.SeasonOverride":                 {desc: "Make quests follow the current Mezeporta season and time of day."},
+	"GameplayOptions.DisableReturningHunters":        {desc: "Disable the Returning Hunters message to eligible players."},
 
 	// Discord
 	"Discord.Enabled":                       {desc: "Connect the Discord bot (account linking, password reset, chat relay)."},

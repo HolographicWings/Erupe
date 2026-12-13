@@ -105,7 +105,7 @@ type ExportData struct {
 func (s *APIServer) newAuthData(userID uint32, userRights uint32, userTokenID uint32, userToken string, characters []Character) AuthData {
 	resp := AuthData{
 		CurrentTS:     uint32(gametime.Adjusted().Unix()),
-		ExpiryTS:      uint32(s.getReturnExpiry(userID).Unix()),
+		ExpiryTS:      uint32(s.getSentReturnExpiry(userID).Unix()),
 		EntranceCount: 1,
 		User: User{
 			Rights:  userRights,
@@ -120,7 +120,7 @@ func (s *APIServer) newAuthData(userID uint32, userRights uint32, userTokenID ui
 	// Compute returning status per character
 	ninetyDaysAgo := time.Now().Add(-90 * 24 * time.Hour)
 	for i := range resp.Characters {
-		resp.Characters[i].Returning = time.Unix(int64(resp.Characters[i].LastLogin), 0).Before(ninetyDaysAgo)
+		resp.Characters[i].Returning = !s.erupeConfig.GameplayOptions.DisableReturningHunters && time.Unix(int64(resp.Characters[i].LastLogin), 0).Before(ninetyDaysAgo)
 	}
 	// Derive active courses from user rights
 	courses, _ := mhfcourse.GetCourseStruct(userRights, s.erupeConfig.DefaultCourses)

@@ -405,6 +405,7 @@ type GameplayOptions struct {
 	EnableNierEvent                bool    // Enables the Nier event in the Rasta Bar
 	DisableRoad                    bool    // Disables the Hunting Road
 	SeasonOverride                 bool    // Overrides the Quest Season with the current Mezeporta Season
+	DisableReturningHunters        bool    // Disable the Returning Hunters message to eligible players
 }
 
 // Discord holds the discord integration config.
@@ -645,7 +646,8 @@ func defaultConfigJSON() []byte {
 			"GMaterialMultiplier": 1.0, "GMaterialMultiplierNC": 1.0,
 			"MezFesSoloTickets": 5,
 			"MezFesGroupTickets": 1,
-			"MezFesDuration": 172800
+			"MezFesDuration": 172800,
+			"DisableReturningHunters": false
 		},
 
 		"Discord": {"RelayChannel": {"MaxMessageLength": 183}, "AdminAPIKey": "", "AdminAPIURL": "", "AdminRoleIDs": []},

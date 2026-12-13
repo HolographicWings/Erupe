@@ -147,7 +147,7 @@
     "EnableNierEvent": false,
     "DisableRoad": false,
     "SeasonOverride": false,
-	"DisableReturningHunters": false,
+	"DisableReturningHunters": false
   },
   "Discord": {
     "Enabled": false,

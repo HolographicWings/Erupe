@@ -9,6 +9,8 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+	
+	"erupe-ce/common/buildinfo"
 )
 
 //go:embed dashboard.html
@@ -47,7 +49,7 @@ func (s *APIServer) Dashboard(w http.ResponseWriter, r *http.Request) {
 // DashboardStatsJSON serves GET /api/dashboard/stats with live server statistics.
 func (s *APIServer) DashboardStatsJSON(w http.ResponseWriter, r *http.Request) {
 	stats := DashboardStats{
-		ServerVersion: "Erupe-CE",
+		ServerVersion: buildinfo.Version + "-" + buildinfo.Commit(),
 		ClientMode:    s.erupeConfig.ClientMode,
 	}
 

@@ -16,6 +16,9 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+
+	"errors"
+	"github.com/lib/pq"
 )
 
 func handleMsgHead(s *Session, p mhfpacket.MHFPacket) {} // stub: unimplemented
@@ -101,6 +104,17 @@ func handleMsgSysLogin(s *Session, p mhfpacket.MHFPacket) {
 
 	err = s.server.sessionRepo.BindSession(s.token, s.server.ID, s.charID)
 	if err != nil {
+		//pgsql error 23505: unique_violation https://www.postgresql.org/docs/current/errcodes-appendix.html
+		var pqErr *pq.Error
+		if errors.As(err, &pqErr) && pqErr.Code == "23505" && pqErr.Constraint == "sign_sessions_user_active_uq" {
+			if delErr := s.server.sessionRepo.DeleteByToken(s.token); delErr != nil {
+				s.logger.Warn("Failed to delete rejected sign session", zap.Error(delErr))
+			}
+			s.logger.Warn("User already connected", zap.Error(err))
+			doAckSimpleFail(s, pkt.AckHandle, make([]byte, 4))
+			_ = s.rawConn.Close()
+			return
+		}
 		s.logger.Error("Failed to update sign session", zap.Error(err))
 		doAckSimpleFail(s, pkt.AckHandle, make([]byte, 4))
 		return

@@ -40,6 +40,8 @@ var fieldMeta = map[string]meta{
 	"QuestCacheExpiry":               {desc: "Seconds a decoded event quest stays in memory before it is read from disk again.", min: bound(0)},
 	"CommandPrefix":                  {desc: "Character that starts a chat command, as in !help."},
 	"AutoCreateAccount":              {desc: "Create an account automatically the first time an unknown username logs in.", warning: "Anyone who can reach the server can create accounts."},
+	"SessionJanitorFrequency":        {desc: "Interval in seconds between automatic cleanup runs for stale launcher-only sessions."},
+	"SessionLifetime":                {desc: "Maximum age in seconds for unused sessions before they are deleted."},
 	"LoopDelay":                      {desc: "Milliseconds each session waits between two passes of its packet loop. Lower is more responsive and uses more CPU.", min: bound(1)},
 	"DefaultCourses":                 {desc: "Course IDs every account always has (1 Trial, 2 Hunter Life, 3 Extra, 6 Premium, 26 NetCafe…; see the course enumeration on the wiki)."},
 	"EarthStatus":                    {desc: "Global event state: 1–2 Conquest War, 11 Pallone Fest, 12 Pallone rewards, 21 Tower. 0 = none."},

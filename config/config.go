@@ -102,6 +102,8 @@ type Config struct {
 	SavedataBackups           SavedataBackupsOptions
 	Screenshots               ScreenshotsOptions
 	Capture                   CaptureOptions
+	SessionJanitorFrequency   uint32 // Interval in seconds between automatic cleanup runs for stale launcher-only sessions.
+	SessionLifetime           uint16 // Maximum age in seconds for unused sessions before they are deleted.
 
 	DebugOptions    DebugOptions
 	GameplayOptions GameplayOptions
@@ -517,11 +519,11 @@ type Channel struct {
 
 // Entrance holds the entrance server config.
 type Entrance struct {
-	Enabled bool
-	HostListen    string      // Listened interface for the Entrance, leave blank to listen all
-	HostEndpoint    string    // Endpoint address sent to the launcher (The launcher needs to support it)
-	Port    uint16
-	Entries []EntranceServerInfo
+	Enabled      bool
+	HostListen   string // Listened interface for the Entrance, leave blank to listen all
+	HostEndpoint string // Endpoint address sent to the launcher (The launcher needs to support it)
+	Port         uint16
+	Entries      []EntranceServerInfo
 }
 
 // EntranceServerInfo represents an entry in the serverlist.
@@ -591,6 +593,8 @@ func defaultConfigJSON() []byte {
 		"QuestCacheExpiry": 300,
 		"CommandPrefix": "!",
 		"AutoCreateAccount": true,
+		"SessionJanitorFrequency": 600,
+		"SessionLifetime": 1800,
 		"LoopDelay": 50,
 		"ShutdownCountdownSeconds": 10,
 		"ShutdownDrainSeconds": 30,
@@ -756,6 +760,13 @@ func LoadConfig() (*Config, error) {
 	// proxy in front, or a separate patch server).
 	if c.API.PatchTree.Enabled && c.API.PatchServer == "" {
 		c.API.PatchServer = fmt.Sprintf("http://%s:%d", c.Host, c.API.Port)
+	}
+
+	if c.SessionJanitorFrequency == 0 {
+		c.SessionJanitorFrequency = 600
+	}
+	if c.SessionLifetime == 0 {
+		c.SessionLifetime = 1800
 	}
 
 	return c, nil

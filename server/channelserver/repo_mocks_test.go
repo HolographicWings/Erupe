@@ -831,6 +831,10 @@ func (m *mockSessionRepo) ClearSession(token string) error {
 }
 func (m *mockSessionRepo) UpdatePlayerCount(_ uint16, _ int) error { return m.updateErr }
 
+func (m *mockSessionRepo) DeleteByToken(_ string) error {
+	return nil
+}
+
 // --- mockGachaRepo ---
 
 type mockGachaRepo struct {

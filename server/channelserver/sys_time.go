@@ -10,9 +10,10 @@ import (
 // convenient access to adjusted server time, daily/weekly boundaries, and the
 // absolute game timestamp used by the MHF client.
 
-func TimeAdjusted() time.Time   { return gametime.Adjusted() }
-func TimeMidnight() time.Time   { return gametime.Midnight() }
-func TimeWeekStart() time.Time  { return gametime.WeekStart() }
-func TimeWeekNext() time.Time   { return gametime.WeekNext() }
-func TimeMonthStart() time.Time { return gametime.MonthStart() }
-func TimeGameAbsolute() uint32  { return gametime.GameAbsolute() }
+func TimeAdjusted() time.Time            { return gametime.Adjusted() }
+func TimeMidnight() time.Time            { return gametime.Midnight() }
+func TimeWeekStart() time.Time           { return gametime.WeekStart() }
+func TimeWeekNext() time.Time            { return gametime.WeekNext() }
+func TimeDayNextN(days uint16) time.Time { return gametime.DayNextN(days) }
+func TimeMonthStart() time.Time          { return gametime.MonthStart() }
+func TimeGameAbsolute() uint32           { return gametime.GameAbsolute() }

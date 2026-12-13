@@ -105,6 +105,8 @@ var fieldMeta = map[string]meta{
 	"GameplayOptions.TreasureHuntPartnyaCooldown":    {desc: "Seconds before a Partnya can join another Clan Treasure Hunt."},
 	"GameplayOptions.DisableLoginBoost":              {desc: "Turn off the Login Boost bonuses."},
 	"GameplayOptions.DisableBoostTime":               {desc: "Turn off the daily NetCafe Boost Time."},
+	"GameplayOptions.EnforceCafeTime":                {desc: "Always accrue cafe time and allow duration rewards, even without the NetCafe course."},
+	"GameplayOptions.CafeResetDays":                  {desc: "Number of days between NetCafe time resets."},
 	"GameplayOptions.BoostTimeDuration":              {desc: "Seconds the daily NetCafe Boost Time lasts.", min: bound(0)},
 	"GameplayOptions.ClanMealDuration":               {desc: "Seconds a cooked Clan Meal can be activated for.", min: bound(0)},
 	"GameplayOptions.ClanMemberLimits":               {desc: "Clan size by clan rank, as [rank, members] pairs, e.g. [[0, 30], [3, 40]]. At most 100 members."},

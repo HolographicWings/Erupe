@@ -362,6 +362,8 @@ type GameplayOptions struct {
 	TreasureHuntPartnyaCooldown    uint32    // Seconds until a Partnya can be assigned to another Clan Treasure Hunt
 	DisableLoginBoost              bool      // Disables the Login Boost system
 	DisableBoostTime               bool      // Disables the daily NetCafe Boost Time
+	EnforceCafeTime                bool      // Always accrue cafe_time, even without NetCafe course
+	CafeResetDays                  uint16    // Number of days between NetCafe time resets
 	BoostTimeDuration              int       // Second that the NetCafe Boost Time lasts
 	ClanMealDuration               int       // Second that a Clan Meal can be activated for after cooking
 	ClanMemberLimits               [][]uint8 // Array of maximum Clan Members -> [Rank, Members]
@@ -629,6 +631,8 @@ func defaultConfigJSON() []byte {
 			"RPAccrualCafeSeconds": 900,
 			"MaximumFP": 120000,
 			"TreasureHuntExpiry": 604800,
+			"EnforceCafeTime": false,
+			"CafeResetDays": 7,
 			"BoostTimeDuration": 7200,
 			"ClanMealDuration": 3600,
 			"ClanMemberLimits": [[0, 30], [3, 40], [7, 50], [10, 60]],
@@ -765,7 +769,11 @@ func LoadConfig() (*Config, error) {
 	if c.API.PatchTree.Enabled && c.API.PatchServer == "" {
 		c.API.PatchServer = fmt.Sprintf("http://%s:%d", c.Host, c.API.Port)
 	}
-
+	
+	if c.GameplayOptions.CafeResetDays == 0 {
+		c.GameplayOptions.CafeResetDays = 7
+	}
+	
 	if c.SessionJanitorFrequency == 0 {
 		c.SessionJanitorFrequency = 600
 	}

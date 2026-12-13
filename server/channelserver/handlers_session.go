@@ -279,7 +279,7 @@ func logoutPlayer(s *Session) {
 
 		cafe := mhfcourse.CourseExists(30, s.courses)
 		rpGained, timePlayed = accrueRP(timePlayed, cafe, s.server.erupeConfig.GameplayOptions)
-		if cafe {
+		if s.server.erupeConfig.GameplayOptions.EnforceCafeTime || cafe {
 			if _, err := s.server.charRepo.AdjustInt(s.charID, "cafe_time", sessionTime); err != nil {
 				s.logger.Error("Failed to update cafe time", zap.Error(err))
 			}

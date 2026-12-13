@@ -769,11 +769,11 @@ func LoadConfig() (*Config, error) {
 	if c.API.PatchTree.Enabled && c.API.PatchServer == "" {
 		c.API.PatchServer = fmt.Sprintf("http://%s:%d", c.Host, c.API.Port)
 	}
-	
+
 	if c.GameplayOptions.CafeResetDays == 0 {
 		c.GameplayOptions.CafeResetDays = 7
 	}
-	
+
 	if c.SessionJanitorFrequency == 0 {
 		c.SessionJanitorFrequency = 600
 	}

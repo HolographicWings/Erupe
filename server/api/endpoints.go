@@ -112,10 +112,10 @@ func (s *APIServer) newAuthData(userID uint32, userRights uint32, userTokenID ui
 			TokenID: userTokenID,
 			Token:   userToken,
 		},
-		Characters:  characters,
-		PatchServer: s.erupeConfig.API.PatchServer,
+		Characters:   characters,
+		PatchServer:  s.erupeConfig.API.PatchServer,
 		EntranceHost: s.erupeConfig.Entrance.HostEndpoint,
-		Notices:     []string{},
+		Notices:      []string{},
 	}
 	// Compute returning status per character
 	ninetyDaysAgo := time.Now().Add(-90 * 24 * time.Hour)

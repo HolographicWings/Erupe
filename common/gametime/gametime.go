@@ -33,8 +33,8 @@ func WeekNext() time.Time {
 
 // DayNextN returns in N day at midnight in JST.
 func DayNextN(days uint16) time.Time {
-    midnight := Midnight()
-    return midnight.AddDate(0, 0, int(days))
+	midnight := Midnight()
+	return midnight.AddDate(0, 0, int(days))
 }
 
 // MonthStart returns the first day of the current month at midnight in JST.

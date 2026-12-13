@@ -52,7 +52,7 @@ func (s *Server) Start() error {
 		s.erupeConfig.Entrance.HostListen,
 		fmt.Sprint(s.erupeConfig.Entrance.Port),
 	)
-	
+
 	l, err := net.Listen("tcp", addr)
 	if err != nil {
 		return err

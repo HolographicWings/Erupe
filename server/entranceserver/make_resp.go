@@ -10,25 +10,25 @@ import (
 	"erupe-ce/common/byteframe"
 	"erupe-ce/common/gametime"
 	"go.uber.org/zap"
-	
+
 	"time"
 )
 
 func isMezFesActive(config *cfg.Config) bool {
-    duration := config.GameplayOptions.MezFesDuration
-    if duration <= 0 {
-        return false
-    }
-    now := gametime.Adjusted()
-    start := gametime.WeekNext().Add(-time.Duration(duration) * time.Second)
-    end := gametime.WeekNext()
-    return now.After(start) && now.Before(end)
+	duration := config.GameplayOptions.MezFesDuration
+	if duration <= 0 {
+		return false
+	}
+	now := gametime.Adjusted()
+	start := gametime.WeekNext().Add(-time.Duration(duration) * time.Second)
+	end := gametime.WeekNext()
+	return now.After(start) && now.Before(end)
 }
 
 func encodeServerInfo(config *cfg.Config, s *Server, local bool) []byte {
 	serverInfos := config.Entrance.Entries
 	bf := byteframe.NewByteFrame()
-    mezFesActive := isMezFesActive(config)
+	mezFesActive := isMezFesActive(config)
 
 	for serverIdx, si := range serverInfos {
 		// Prevent MezFes Worlds displaying on Z1
